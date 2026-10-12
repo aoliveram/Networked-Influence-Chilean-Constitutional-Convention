@@ -240,13 +240,15 @@ Lo que no debe perderse de vista: las debilidades D1--D12 son las de un *paper*;
 
 ---
 
-# Parte IV — Pendientes (el estado real, 2026-07-21)
+# Parte IV — Pendientes (el estado real, 2026-10-11)
 
 Esta parte reemplaza a la antigua bitácora como índice de trabajo: aquí está SOLO lo pendiente o en curso. Todo lo ya ejecutado se movió al Anexo (bitácora de respuestas cerradas), al final del documento.
 
-## IV-P.1 — Bipartito: errores estándar definitivos y términos estructurales **[EN CURSO]**
+## IV-P.1 — Bipartito: errores estándar definitivos y términos estructurales **[(a) y (b) RESUELTOS por otra vía, 2026-08-01; (c) y sensibilidad gw pendientes]**
 
-La Tabla 8 del reporte usa MPLE (puntos correctos, EE anti-conservadores). Pendiente: (a) el run MCMLE nocturno (`old-version/scripts/43-bipartite-mcmc-overnight.R`, presupuesto recalibrado, guardado incremental, espec extendida a paridad con el clogit) para re-etiquetar la Tabla 8 con EE válidos; (b) el test de costo de términos estructurales (primer candidato: `gwb1degree(0.5, fixed)` sobre C3, en ejecución); (c) `ergm.multi` con intercepto por red como "un número por término" del paper.
+Estado original (2026-07-21): la Tabla 8 usaba MPLE (puntos correctos, EE anti-conservadores) y quedaban pendientes (a) el run MCMLE nocturno para re-etiquetarla con EE válidos, (b) el test de costo de términos estructurales y (c) `ergm.multi` con intercepto por red.
+
+Actualización 2026-08-01. (a) El MCMLE nocturno se abandonó: no convergía (pasos de 0.002--0.011 por iteración; el log quedó en `old-version/scripts/logs_overnight_bipartite.log`, junto a su script). La Tabla 8 es ahora el **ERGM bipartito híbrido E6** (`code/43-bipartite-hybrid-boot.R`; reporte §3.5), estimado por MPLE como logística sobre estadísticas de cambio — implementación certificada contra `ergm` a $10^{-11}$ — con EE por **bootstrap de iniciativas** ($B = 500$): la inferencia ya no es anti-conservadora, porque se remuestrea el acto que genera las observaciones. (b) Los dos términos estructurales básicos (`gwb1degree`, `gwdsp`) están dentro del E6; `gwdsp` sale negativo y significativo en las siete comisiones. Pendientes: (c) `ergm.multi` con intercepto por red, y la **sensibilidad a los decaimientos gw** (0.25/0.75; Limitación 4 del reporte).
 
 ## IV-P.2 — RHEM por bloque del elector **[PENDIENTE, anotado 2026-07-21]**
 
@@ -262,7 +264,7 @@ Del análisis del workshop `3-network-from-surveys.qmd` (2026-07-20) salieron se
 
 ## IV-P.5 — Propagación del error de medición a los demás modelos **[M2 LISTO; RESTO PENDIENTE]**
 
-El bootstrap paramétrico del dynIRT (code/29-dynirt-param-bootstrap.R) y su propagación a M2 (code/32-m2-measurement-propagation.R) están ejecutados: EE total (Rubin) 0.0039, MDE honesto 0.011, el nulo sobrevive. Pendiente: propagar a los modelos de formación (clogit/RHEM usan theta del primer mes — requiere bootstrap del W-NOMINATE, distinto) y a M4/SDM (theta medio).
+El bootstrap paramétrico del dynIRT (code/29-dynirt-param-bootstrap.R) y su propagación a M2 (code/32-m2-measurement-propagation.R) están ejecutados: EE total (Rubin) 0.0039, MDE honesto 0.011, el nulo sobrevive. La propagación también se hizo para el horse race de la era de normas (`code/39-norms-influence-robustness.R`: $z = 2.53$ con EE total). Pendiente: (i) propagar a la **familia final de memoria decaída de §4.1** (`code/46`), que es hoy el resultado principal de RQ2a; (ii) a los modelos de formación (clogit/RHEM/E6 usan theta del primer mes — requiere bootstrap del W-NOMINATE, distinto); (iii) a M4/SDM (theta medio).
 
 ## IV-P.6 — Backlog menor acumulado
 
@@ -271,8 +273,20 @@ El bootstrap paramétrico del dynIRT (code/29-dynirt-param-bootstrap.R) y su pro
 - Crosswalk fino de conglomerado para los 21 convencionales de listas locales ("REVISAR").
 - Auditoría en CPT: 46 iniciativas >16 firmantes; 24 grupos de texto casi duplicado; 210 indicaciones sueltas; 142 linajes sin autores.
 - IV.Q7 (color del borrador): drag_i y serie X_t.
-- Decisión editorial — **resuelta**: con la red-plataforma el hallazgo M2-régimen reapareció *refinado* — no como lag>lead en niveles (siguen simétricos) sino en el horse race con $\theta$ era-2/3 (lag $+0.016$, $p=.007$, junto a la innovación) — y fue blindado por `code/39-norms-influence-robustness.R` (propagación del error de medición: $z=2.53$ con EE total de Rubin; sub-ventanas: feb--mar fuerte $+0.021$, abr--may marginal $+0.007$). Promovido a §4.1 (Tablas 9b/9c), a la síntesis y al beamer como *excepción acotada y fechada*; el titular sigue siendo selección.
+- Decisión editorial — **resuelta**: con la red-plataforma el hallazgo M2-régimen reapareció *refinado* — no como lag>lead en niveles (siguen simétricos) sino en el horse race con $\theta$ era-2/3 (lag $+0.016$, $p=.007$, junto a la innovación) — y fue blindado por `code/39-norms-influence-robustness.R` (propagación del error de medición: $z=2.53$ con EE total de Rubin; sub-ventanas: feb--mar fuerte $+0.021$, abr--may marginal $+0.007$). Promovido a §4.1 (Tablas 9b/9c), a la síntesis y al beamer como *excepción acotada y fechada*. **Superada (2026-08-06):** la familia de memoria con decaimiento (`code/46-m2-era23-family.R`; reporte §4.1, Tablas 9/9b) convirtió esa excepción en el resultado principal de RQ2a — $\hat\lambda \approx +0.022^{***}$ con memorias de 1, 2 y 3 ondas, innovación $t{+}2$ muerta en las tres. El titular ya no es selección sino *un componente de influencia* (homofilia latente no descartable por diseño); la ruta del termómetro estándar, con su nulo global, pasó al Anexo A del reporte, y la exposición acumulada al Anexo B.
 - Test futuro (Battaglini et al. 2020, Prop. 1): computar la **centralidad de Katz-Bonacich** $b = (I - \phi G)^{-1}A$ con $A = X\hat\beta$ del SDM — los valores ajustados del SDM *son* esa centralidad (equivalencia formal juego de esfuerzo $\to$ SAR). Entregable: ranking de convencionales por efectividad de equilibrio + correlación con el éxito observado; una tarde usando la inversa densa de `code/35-sdm-impacts.R`. Sirve como puente teórico del paper; el lenguaje de 'spillover de equilibrio' queda condicionado al tratamiento de endogeneidad (ruta alumni-BCN).
+
+## IV-P.7 — Compromisos post-Manchester **[ANOTADO 2026-08; ninguno iniciado]**
+
+Comprometidos durante la preparación de Political Networks 2026, ordenados por su peso sobre el paper:
+
+- **Identificación de $\rho$ (SDM) con un instrumento de lazos pre-Convención.** Red alumni (universidad $\times$ cohorte) más co-servicio previo en el Congreso, en dos etapas con función de control al estilo de Battaglini et al. (2020). Factibilidad verificada: 88% de los convencionales con educación universitaria, cobertura de cerca del 78% de las díadas. Estimado: 2--4 días. Condiciona todo el lenguaje causal de $\rho$: hasta entonces, "spillover de efectividad de la coalición, a reserva de un test de identificación en curso".
+- **Centralidad de Katz-Bonacich** (ver IV-P.6): el puente teórico juego de esfuerzo $\to$ SAR; una tarde.
+- **$\rho$ des-mecanizado:** los co-firmantes comparten artículos, así que una parte de $Wy$ es mecánica (componentes de desenlace comunes). Hay que separarla antes de interpretar la magnitud de $\rho \approx 0.89$.
+- **El E6 como contribución metodológica del paper**, más una relectura de los resultados de §3.5 *por comisión* (pendiente de la aprobación del autor).
+- **Sensibilidad de los decaimientos gw** (de IV-P.1) y **propagación del error de medición a la familia final de §4.1** (de IV-P.5).
+- **Hoja de ruta:** SAOM / modelos de eventos relacionales para la co-evolución red--posiciones.
+- **Parqueados desde el debrief de PoliCICS:** covariables políticas desde prensa/BCN; covariables de contenido de los artículos.
 
 # Anexo — Bitácora de respuestas ejecutadas (cerradas; referencia histórica)
 
