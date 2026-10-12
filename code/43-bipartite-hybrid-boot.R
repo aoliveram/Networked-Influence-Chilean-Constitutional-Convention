@@ -13,10 +13,21 @@
 # ergm en C3, coef -Inf excluidos) + bootstrap de iniciativas (B = 500).
 # Celdas sin pares observados se pre-dropean y reportan como vacias (= ergm).
 #
-# Output: results/tables/M1_bipartite_hybrid_boot.csv
+# Argumento opcional: el decaimiento de gwb1degree/gwdsp (default 0.5 = la
+# Tabla 8 oficial). Sensibilidad gw (reporte 7.1-E, aprobada 2026-10-11):
+#   Rscript code/43-bipartite-hybrid-boot.R 0.25
+#   Rscript code/43-bipartite-hybrid-boot.R 0.75
+#
+# Output: results/tables/M1_bipartite_hybrid_boot.csv          (gw = 0.5)
+#         results/tables/M1_bipartite_hybrid_boot_gw025.csv    (gw = 0.25), etc.
 # =============================================================================
 
-cat("=== 43-bipartite-hybrid-boot.R (E6: hibrido, B = 500) ===\n")
+args <- commandArgs(trailingOnly = TRUE)
+GW <- if (length(args)) as.numeric(args[1]) else 0.5
+stopifnot(!is.na(GW), GW > 0, GW < 1)
+OUT_NAME <- if (GW == 0.5) "M1_bipartite_hybrid_boot.csv" else
+  sprintf("M1_bipartite_hybrid_boot_gw%03d.csv", round(100 * GW))
+cat(sprintf("=== 43-bipartite-hybrid-boot.R (E6: hibrido, B = 500, gw = %.2f) ===\n", GW))
 suppressPackageStartupMessages({ library(jsonlite); library(statnet); library(parallel) })
 set.seed(42)
 source("code/paths.R")
@@ -103,7 +114,7 @@ fit_e6 <- function(reg) {
     b2twostar(b1attr = "bloque", b2attr = "bloque") +
     b2covrange("theta1_c") + b2covrange("theta2_c") +
     b2covrange("edad_c") + b2covrange("grado_c") +
-    gwb1degree(0.5, fixed = TRUE) + gwdsp(0.5, fixed = TRUE)
+    gwb1degree(GW, fixed = TRUE) + gwdsp(GW, fixed = TRUE)
   mp <- ergmMPLE(FORM, output = "array")
   pn <- dimnames(mp$predictor)[[3]]
   Y <- as.vector(mp$response)
@@ -178,5 +189,5 @@ for (k in 1:7) {
               as.numeric(difftime(Sys.time(), t0, units = "mins"))))
 }
 tab <- do.call(rbind, res)
-write.csv(tab, file.path(RESULTS_TABLES, "M1_bipartite_hybrid_boot.csv"), row.names = FALSE)
+write.csv(tab, file.path(RESULTS_TABLES, OUT_NAME), row.names = FALSE)
 cat(sprintf("--- Done (%.1f min) ---\n", as.numeric(difftime(Sys.time(), T0, units = "mins"))))

@@ -1,0 +1,11 @@
+"cantidad","valor"
+"R2 mediano de W2X sobre [X, WX]",0.996452004034317
+"R2 minimo de W2X sobre [X, WX]",0.971358320139685
+"vecinos por convencional (mediana)",95.5
+"sd(y16)",0.0624871764600547
+"sd(Wy16)",0.0328372750892316
+"cor(rezago ingenuo, rezago limpio)",0.910797433407606
+"OLS SDM: coef. rezago ingenuo",4.49925751827705
+"OLS SDM: coef. rezago limpio",-1.19199297388343
+"OLS SAR (sin WX): coef. rezago ingenuo",2.22441536632423
+"OLS SAR (sin WX): coef. rezago limpio",-0.0564649270829296

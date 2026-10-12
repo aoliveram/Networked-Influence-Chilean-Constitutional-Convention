@@ -1,0 +1,11 @@
+"especificacion","y","rezago","estimador","rho","se","p","n","F_primera_etapa"
+"puente","yAll (= oficial, con mega-iniciativas)","ingenuo","ML (lagsarlm)",0.89064,0.06172,0,154,NA
+"puente","y16 (sin mega-iniciativas)","ingenuo","ML (lagsarlm)",0.8779,0.06786,0,154,NA
+"principal","y16","ingenuo","2SLS",4.84855,0.51744,0,154,31.02722
+"principal","y16","limpio","2SLS",-0.44763,0.46753,0.33835,154,3.93168
+"rob. (a) descontado por comision","y16_dm","ingenuo","2SLS",3.04564,0.50151,0,154,58.58242
+"rob. (a) descontado por comision","y16_dm","limpio","2SLS",0.47657,0.36282,0.18901,154,3.14884
+"rob. (b) con mega-iniciativas","yAll","ingenuo","2SLS",4.41558,0.45369,0,154,33.14421
+"rob. (b) con mega-iniciativas","yAll","limpio","2SLS",0.24778,0.48493,0.60938,154,4.77236
+"diag. sin cuartil mecanico superior","y16","ingenuo","2SLS",5.53268,0.68713,0,115,14.88206
+"diag. sin cuartil mecanico superior","y16","limpio","2SLS",-2.34354,0.69025,0.00069,115,1.62605
