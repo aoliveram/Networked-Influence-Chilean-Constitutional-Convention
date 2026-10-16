@@ -13,6 +13,15 @@ header-includes:
   - \usepackage{amsmath}
   - \usepackage{amssymb}
   - \usepackage{booktabs}
+  - |
+    ```{=latex}
+    \usepackage[most]{tcolorbox}
+    \newtcolorbox{resbox}[2][teal]{breakable, enhanced, colback=#1!4, colframe=#1!65!black,
+      boxrule=0.5pt, leftrule=2.5pt, arc=1.5pt, left=6pt, right=6pt, top=3pt, bottom=3pt,
+      fonttitle=\bfseries\small, coltitle=white, colbacktitle=#1!65!black, title={#2}}
+    \newcommand{\resinicio}[2][teal]{\begin{resbox}[#1]{#2}}
+    \newcommand{\resfin}{\end{resbox}}
+    ```
 ---
 
 # 1. La pregunta y el caso
@@ -647,10 +656,10 @@ En una asamblea de extraños, la colaboración se organizó con lo que la gente 
 
 # 7. Limitaciones y trabajo en curso
 
-1. Los puntos ideales se estiman de votos: la distinción entre ideología y disciplina estable (sección 3.2) es parcialmente circular. El error de medición de $\theta$ ya está cuantificado y propagado a M2 (bootstrap paramétrico; Anexo A: el nulo con termómetro estándar sobrevive, y el lag de la era de normas también — $z = 2.53$ con el EE total —; la propagación específica a la familia final de 4.1 queda pendiente); su propagación a los demás modelos que usan $\theta$ (formación, supervivencia) queda pendiente.
+1. Los puntos ideales se estiman de votos: la distinción entre ideología y disciplina estable (sección 3.2) es parcialmente circular. El error de medición de $\theta$ ya está cuantificado y propagado a M2 (bootstrap paramétrico; Anexo A: el nulo con termómetro estándar sobrevive, y el lag de la era de normas también — $z = 2.53$ con el EE total —; la propagación a la familia final de 4.1 ya está hecha: $z$ total entre 2.9 y 3.1, recuadro D de la sección 7.1); su propagación a los demás modelos que usan $\theta$ (formación, supervivencia) queda pendiente.
 2. La familiaridad del modelo de eventos mezcla dependencia del estado con afinidades estables no observadas; la ventana es corta (tres meses), un 36% de los eventos cae el día del plazo (donde no existe orden intradiario) y 123 fechas están imputadas desde las notas del registro.
 3. 46 iniciativas con más de 16 firmantes están excluidas mientras se auditan como duplicaciones transversales (quedan además 24 grupos de texto casi duplicado sin resolver en la fuente); 120 iniciativas utilizables no tienen comisión asignada en la plataforma (entran a la red agregada y al modelo de eventos, no a los análisis por comisión); 21 convencionales de listas locales esperan un crosswalk fino de conglomerado.
-4. El ERGM bipartito (Tabla 8) se estima por MPLE con EE por bootstrap de iniciativas — el MCMC completo resultó infactible en estas redes (orden semanas; documentado). Los dos términos estructurales básicos ya están incorporados; queda pendiente la sensibilidad a los decaimientos *gw* (0.25/0.75) y los de orden superior (tríos repetidos requerirían un término de usuario).
+4. El ERGM bipartito (Tabla 8) se estima por MPLE con EE por bootstrap de iniciativas — el MCMC completo resultó infactible en estas redes (orden semanas; documentado). Los dos términos estructurales básicos ya están incorporados y la sensibilidad a los decaimientos *gw* (0.25/0.75) ya está hecha, sin cambios sustantivos (recuadro E de la sección 7.1); quedan pendientes los términos de orden superior (tríos repetidos requerirían un término de usuario).
 5. No existe un "ERGM bipartito total" válido con intercepto único: al juntar las 947 iniciativas en una sola red, la composición entre comisiones invierte los signos de la homofilia (paradoja de Simpson, verificada numéricamente); el modelo general correcto es la suite por comisión (o su versión conjunta con interceptos por red), que es lo que se reporta.
 6. Con $\rho \approx 0.9$, la descomposición de impactos del modelo espacial se calcula exacta (Tabla 14) pero sus totales son efectos de equilibrio amplificados $\sim 9\times$ y su inferencia Monte Carlo no es utilizable (sorteos con $\rho \to 1$); se leen como diagnóstico del acoplamiento, no como tamaños de efecto.
 
@@ -659,6 +668,8 @@ En curso: robustez del modelo de eventos (excluir el bloque del plazo; imputar f
 ## 7.1 Análisis pendientes, explicados
 
 Cómo encaja cada uno en el proyecto, de más a menos importante para el paper.
+
+Los recuadros resumen lo que dio la primera tanda de cómputo (corrida del 2026-10-11): verde azulado = blindado, naranjo = no concluyente, gris = calculado, con lectura condicionada. Las tablas completas están en `results/tables/` (`M2_era23_family_measurement.csv`, `M1_bipartite_hybrid_boot_gw025.csv` y `_gw075.csv`, `M3_sdm_demechanized.csv` y `_diag.csv`, `M3_katz_bonacich.csv` y `_summary.csv`, `M3_sdm_topk.csv`).
 
 ### A. $\rho$ "des-mecanizado": ¿cuánto del 0.89 es contabilidad?
 
@@ -672,6 +683,16 @@ Cómo encaja cada uno en el proyecto, de más a menos importante para el paper.
 - Si colapsa, RQ3b se reformula como descripción.
 
 Recomiendo hacerlo **antes** del instrumento: no tiene sentido instrumentar una correlación que podría ser aritmética.
+
+\resinicio[orange]{Resultado: no concluyente}
+
+- **Lo que sí quedó claro.** Sacar del éxito las mega-iniciativas casi no mueve el $\rho$ oficial: 0.891 con ellas, 0.878 sin ellas (ML, `code/49`).
+- **Lo que no funcionó.** La comparación ingenuo vs. limpio usaba 2SLS con instrumentos $W^2X$. Dio un $\rho$ ingenuo de 4.85, imposible (tiene que estar entre $-1$ y $1$), y un $\rho$ limpio de $-0.45$ con instrumentos débiles ($F$ de primera etapa 3.9).
+- **Por qué.** La red es muy densa: en la mediana, cada convencional tiene 96 co-firmantes. Así, el "promedio de los promedios de mis vecinos" ($W^2X$) repite en un 99.6% lo que ya dice el "promedio de mis vecinos" ($WX$). Los instrumentos no traen información nueva y, sin la restricción que impone el ML, nada mantiene a $\rho$ en su rango.
+- **Lo único disponible es descriptivo.** La correlación entre el éxito propio y el de los vecinos baja de 0.82 a 0.59 al quitar los artículos compartidos; en la mediana, el 27% del promedio de los vecinos viene de artículos que uno también firmó.
+- **En simple.** La pesa que elegimos no sirve en esta red: hay que cambiar de pesa, no de pregunta. La advertencia sobre $\rho$ se mantiene.
+
+\resfin
 
 ### B. El instrumento alumni: ¿spillover o selección?
 
@@ -699,6 +720,16 @@ Estimado: 2--4 días, una vez recolectados los datos.
 
 **Qué cambia en el proyecto.** $\rho$ deja de ser un número estadístico suelto y queda conectado con un modelo de comportamiento. También da una figura atractiva para el paper. Toma una tarde, pero solo se puede interpretar como "equilibrio" después de A y B.
 
+\resinicio[gray]{Resultado: calculado, con lectura condicionada}
+
+- Para cada convencional se calculó su efectividad propia $a$ (lo que predicen sus atributos y los de sus co-firmantes) y su efectividad de equilibrio $b = (I - \hat\rho W)^{-1}a$ (`code/50`).
+- Los dos rankings casi coinciden ($r = 0.90$; el multiplicador $b - a$ equivale al 39% de la varianza de $b$): la red reordena, pero no reescribe.
+- La correlación de $b$ con el éxito observado (0.80) es casi automática, porque $b$ es el valor que el propio SDM predice.
+- Encabezan Politzer, Pustilnick, Namor, Céspedes y Atria.
+- Mientras A no se resuelva, $b$ es un ranking descriptivo, no una medida de efectividad estratégica.
+
+\resfin
+
 ### D. Propagar el error de medición a la familia de memoria decaída
 
 **El problema.** Las posiciones $\theta$ se estiman de los votos, con error grande (mediana 0.14, 3.6 veces el movimiento típico entre períodos). Para los modelos antiguos ya mostramos que ese ruido casi no movía nada. Pero el resultado principal de RQ2a cambió ($\lambda = 0.022$ con memoria decaída), y para *ese* modelo no lo hemos hecho.
@@ -707,6 +738,15 @@ Estimado: 2--4 días, una vez recolectados los datos.
 
 **Qué cambia en el proyecto.** Cierra la objeción más obvia de un revisor a RQ2a. Es barato y lo más probable es que sobreviva (la versión anterior dio $z = 2.53$).
 
+\resinicio{Resultado: blindado}
+
+- Se simularon 50 versiones de todas las votaciones de la era de normas a partir del propio modelo, se re-estimaron las posiciones y se re-corrió la familia de la sección 4.1. La regla de Rubin suma el ruido del termómetro al error muestral (`code/48`; 0.2 minutos en 8 núcleos).
+- $\hat\lambda$ en M2: $+0.022$, $+0.022$ y $+0.021$ con memorias de 1, 2 y 3 ondas. Con el error total (0.0072 a 0.0074), $z = 3.08$, 2.97 y 2.89 ($p$ entre .002 y .004). La innovación futura sigue sin predecir nada ($p \geq .26$). En M1, el $z$ total queda entre 2.95 y 3.25.
+- El ruido mueve $\lambda$ menos de la mitad que el azar muestral (0.003 contra 0.007). En las réplicas, $\lambda$ sale incluso algo *mayor* (0.028 a 0.031): el ruido no fabrica el efecto; si algo, lo atenúa.
+- En simple: repetimos el experimento 50 veces con un termómetro que se equivoca a propósito, y el resultado no se movió.
+
+\resfin
+
 ### E. Sensibilidad de los decaimientos gw
 
 **El problema.** El resultado estructural favorito de RQ1, "los pares repetidos se evitan en las 7 comisiones" (la firma de la tabula rasa), depende de un parámetro que fijamos en 0.5: cuánto cuenta el segundo, tercer, cuarto socio compartido.
@@ -714,6 +754,15 @@ Estimado: 2--4 días, una vez recolectados los datos.
 **El análisis.** Re-estimar el ERGM bipartito híbrido (Tabla 8) con 0.25 y 0.75.
 
 **Qué cambia en el proyecto.** Protege el titular de RQ1 y de las conclusiones. Son horas de cómputo y poco trabajo humano.
+
+\resinicio{Resultado: blindado}
+
+- Se re-estimó la Tabla 8 completa, con su bootstrap de 500 réplicas, con decaimientos 0.25 y 0.75 (`code/43` con el decaimiento como argumento; 9 minutos cada uno).
+- `gwdsp` sale prácticamente igual con los tres decaimientos, negativo en las siete comisiones y siempre con $p < 10^{-4}$ (por ejemplo, C1: $-0.46$, $-0.47$ y $-0.46$).
+- El resto de la Tabla 8 tampoco se mueve: en los 350 coeficientes restantes el cambio mediano es 0.013; de los 102 significativos, ninguno cambia de signo, y los que cruzan el umbral de .05 (9 salen, 13 entran) ya estaban en el borde.
+- Solo `gwb1degree` (firmadores seriales) depende del decaimiento, lo que es esperable porque el decaimiento define ese término (C6: $+3.92$, $+1.22$ y $-0.15$). Se trata como control, no como resultado.
+
+\resfin
 
 ### F. El ERGM bipartito híbrido como contribución metodológica, y la relectura por comisión
 
@@ -729,98 +778,23 @@ La relectura pendiente es leer la Tabla 8 **por columna** (comisión) además de
 - **Covariables parqueadas desde PoliCICS.** Covariables políticas desde prensa o BCN (liderazgos, visibilidad) y covariables de contenido de los artículos (tema). Reducirían la preocupación por variables omitidas, pero exigen recolectar datos.
 - **Backlog antiguo** de menor prioridad: el RHEM por bloque, el M4 dinámico con enmendadores, el placebo-W y la W top-K del SDM.
 
+\resinicio[gray]{Resultado de la W top-K: matiza RQ3b}
+
+- Se re-estimó el SDM conservando para cada convencional solo sus $K$ lazos más fuertes (`code/51`).
+- $\rho$ = 0.70, 0.71, 0.84, 0.90 y 0.89 con $K$ = 5, 10, 20, 40 y todos: la correlación de éxitos vive en el núcleo de cada vecindario. Pero los lazos fuertes son también los que más artículos comparten ($r = 0.72$), así que esto no separa la contabilidad; esa sigue siendo la pregunta de A.
+- El efecto de la distancia al pívot de los co-firmantes, que la presentación destaca, solo aparece con 40 o más vecinos y siempre en el borde ($p$ entre .02 y .05); con 20 o menos es nulo. Es una propiedad del vecindario amplio, y es frágil: en el paper va con esa cautela.
+
+\resfin
+
 ### Orden sugerido
 
 **D $\to$ A $\to$ B $\to$ C**, con E en paralelo (es cómputo), y F cuando empiece la escritura del paper. Así D blinda lo que ya afirmamos, y A dice si vale la pena hacer B. C solo se puede interpretar como equilibrio después de A y B.
 
-## 7.2 Resultados de la primera tanda de análisis pendientes (corrida del 2026-10-11)
+\resinicio[gray]{Estado tras la primera tanda}
 
-De la sección 7.1 se corrió todo lo que es solo cómputo y no requiere recolectar datos: D, A, C, E y la robustez del SDM con la red recortada a los $K$ lazos más fuertes (scripts `code/48` a `code/51`, más `code/43` con el decaimiento gw como argumento). La corrida completa tomó unos 20 minutos. Dos resultados salen blindados (D y E); uno sale *no concluyente* por una razón técnica que vale la pena entender (A); y dos matizan lo que podemos decir de RQ3b (C y top-$K$).
+D y E están hechos y blindan RQ2a y RQ1. A salió no concluyente: hay que rediseñar el estimador antes de pensar en B. C está calculado, pero su lectura sigue esperando a A y B.
 
-### D. El componente de influencia sobrevive al error de medición
-
-**La pregunta.** Las posiciones $\theta$ se estiman de los votos, y ese termómetro es ruidoso. ¿Podría el ruido fabricar el $\lambda \approx 0.022$ de la sección 4.1?
-
-**Cómo se respondió.** Se simularon 50 versiones alternativas de todas las votaciones de la era de normas, a partir del propio modelo estimado, y en cada versión se re-estimaron las posiciones y se re-corrió la familia completa de la sección 4.1. La dispersión de $\lambda$ entre esas 50 réplicas mide cuánto se mueve el resultado *solo por el ruido del termómetro*; la regla de Rubin la suma al error muestral para obtener un error total honesto (`code/48-m2-decay-measurement.R`; cronómetro: 0.2 minutos, 1.4 s por réplica en 8 núcleos).
-
-**Tabla 9c — La familia de memoria decaída con el error de medición propagado (M2, el test del árbitro; $B = 50$ réplicas).**
-
-| Memoria | $\hat\lambda$ | EE muestral | DE por medición | EE total | $z$ total | $p$ | $\hat\lambda_f$ (innovación), $p$ |
-|:---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| $m = 1$ ($\approx$ 2 semanas) | $+0.022$ | 0.0066 | 0.0029 | 0.0072 | 3.08 | .002 | $-0.008$, $p = .26$ |
-| $m = 2$ ($\approx$ 1 mes) | $+0.022$ | 0.0068 | 0.0030 | 0.0074 | 2.97 | .003 | $-0.007$, $p = .42$ |
-| $m = 3$ ($\approx$ 6 semanas) | $+0.021$ | 0.0067 | 0.0030 | 0.0074 | 2.89 | .004 | $-0.005$, $p = .62$ |
-
-**Lectura.** El ruido del termómetro mueve $\lambda$ menos de la mitad de lo que lo mueve el azar muestral (0.003 contra 0.007), y aun sumando ambos el componente de influencia queda a unos tres errores estándar de cero en las tres memorias; la innovación futura sigue sin predecir nada. Un detalle que refuerza la lectura: en las réplicas, $\lambda$ sale en promedio algo *mayor* que el original (0.028 a 0.031), así que el ruido de medición no fabrica el efecto — si algo, lo atenúa. Con efectos fijos de fecha y sin innovación (M1), el resultado es el mismo ($z$ total entre 2.95 y 3.25). La versión para la abuela: repetimos el experimento cincuenta veces con un termómetro que se equivoca a propósito, y el resultado no se movió.
-
-### E. La firma de la tabula rasa no depende del decaimiento gw
-
-**La pregunta.** El término de pares repetidos (`gwdsp`) tiene un parámetro de decaimiento, fijado en 0.5, que decide cuánto pesa el segundo, tercer, cuarto socio compartido. ¿El resultado de que los pares repetidos se evitan en las siete comisiones depende de esa elección?
-
-**Cómo se respondió.** Se re-estimó el ERGM bipartito híbrido completo de la Tabla 8, con su bootstrap de 500 réplicas, con decaimientos 0.25 y 0.75 (`code/43-bipartite-hybrid-boot.R 0.25` y `0.75`; 9.1 minutos cada uno).
-
-**Tabla 8b — Pares repetidos (`gwdsp`) con tres decaimientos (todas con $p < 10^{-4}$ por bootstrap de iniciativas).**
-
-| | C1 | C2 | C3 | C4 | C5 | C6 | C7 |
-|:---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| decaimiento 0.25 | $-0.46$ | $-0.31$ | $-0.43$ | $-0.17$ | $-0.25$ | $-0.39$ | $-0.27$ |
-| decaimiento 0.5 (Tabla 8) | $-0.47$ | $-0.31$ | $-0.43$ | $-0.16$ | $-0.23$ | $-0.38$ | $-0.25$ |
-| decaimiento 0.75 | $-0.46$ | $-0.30$ | $-0.43$ | $-0.14$ | $-0.20$ | $-0.37$ | $-0.22$ |
-
-**Lectura.** La firma estructural es prácticamente idéntica con los tres decaimientos. Y el resto de la Tabla 8 tampoco se mueve: en los 350 coeficientes restantes, el cambio mediano es de 0.013; de los 102 significativos ($p < .05$), ninguno cambia de signo, y los que cruzan el umbral de .05 en una u otra dirección (9 salen, 13 entran) son todos casos que ya estaban en el borde ($p$ entre .03 y .12 según el decaimiento). La única pieza que sí depende del decaimiento es la de *firmadores seriales* (`gwb1degree`), lo cual es esperable porque el decaimiento define ese término: en C6 pasa de $+3.92$ (0.25) a $+1.22$ (0.5) y a $-0.15$ (0.75), y en C1, C2, C4 y C7 se vuelve negativo y significativo con 0.75. Conclusión práctica: `gwdsp` y la lectura de perfil de la Tabla 8 son robustos; el signo de `gwb1degree` no debe interpretarse sustantivamente — funciona como control.
-
-### A. $\rho$ "des-mecanizado": el diseño aprobado no es legible, y por qué
-
-**El puente.** Primero, lo que sí quedó claro: excluir del éxito los artículos de las mega-iniciativas (decisión del autor, para que $y$ y $W$ usen el mismo universo) casi no mueve el SDM: $\rho = 0.891$ con ellas (el número oficial) y $0.878$ sin ellas (ML, `code/49-sdm-demechanized.R`).
-
-**Lo que no funcionó.** El diseño comparaba el rezago ingenuo $Wy$ con el rezago limpio (cada vecino aporta su retención solo en artículos que $i$ no firmó) usando el mismo estimador para ambos: 2SLS con instrumentos $W^2X$. Los resultados no tienen interpretación:
-
-**Tabla 13b — $\rho$ ingenuo vs limpio (2SLS) y el puente ML.**
-
-| Especificación | $y$ | Rezago | Estimador | $\hat\rho$ (EE) | $p$ | $n$ | $F$ 1ª etapa |
-|:---|:---|:-:|:-:|:-:|:-:|:-:|:-:|
-| puente | con mega-iniciativas (oficial) | ingenuo | ML | 0.891 (0.062) | $<.001$ | 154 | — |
-| puente | sin mega-iniciativas | ingenuo | ML | 0.878 (0.068) | $<.001$ | 154 | — |
-| principal | sin mega-iniciativas | ingenuo | 2SLS | 4.85 (0.52) | $<.001$ | 154 | 31.0 |
-| principal | sin mega-iniciativas | limpio | 2SLS | $-0.45$ (0.47) | .34 | 154 | 3.9 |
-| rob. (a) desc. por comisión | sin mega-iniciativas | ingenuo | 2SLS | 3.05 (0.50) | $<.001$ | 154 | 58.6 |
-| rob. (a) desc. por comisión | sin mega-iniciativas | limpio | 2SLS | 0.48 (0.36) | .19 | 154 | 3.1 |
-| rob. (b) con mega-iniciativas | con mega-iniciativas | ingenuo | 2SLS | 4.42 (0.45) | $<.001$ | 154 | 33.1 |
-| rob. (b) con mega-iniciativas | con mega-iniciativas | limpio | 2SLS | 0.25 (0.48) | .61 | 154 | 4.8 |
-| diag. sin cuartil mecánico sup. | sin mega-iniciativas | ingenuo | 2SLS | 5.53 (0.69) | $<.001$ | 115 | 14.9 |
-| diag. sin cuartil mecánico sup. | sin mega-iniciativas | limpio | 2SLS | $-2.34$ (0.69) | $<.001$ | 115 | 1.6 |
-
-Un $\rho$ de 4.85 es imposible en un modelo espacial: por definición tiene que estar entre $-1$ y $1$ (el ML, con los mismos datos, da 0.878). El diagnóstico (`results/tables/M3_sdm_demechanized_diag.csv`) muestra por qué. La red de co-firma es tan densa — cada convencional tiene en la mediana 96 co-firmantes — que el "promedio de los promedios de mis vecinos" ($W^2X$) es casi idéntico al "promedio de mis vecinos" ($WX$), que ya está en el modelo: lo explica en un 99.6% (mediana; mínimo 97%). Los instrumentos repiten información que el modelo ya tiene, y sin la restricción que el ML impone a $\rho$ (el jacobiano), nada impide que la estimación se salga del rango posible; de hecho, una regresión simple con el rezago tampoco lo respeta (4.5 con el ingenuo, $-1.2$ con el limpio). Los $F$ de primera etapa de los rezagos limpios (1.6 a 4.8) confirman instrumentos débiles.
-
-**Qué queda en pie.** Nada de la Tabla 13b permite decir cuánto de $\rho$ es contabilidad: la pregunta sigue abierta. La única evidencia disponible es la descriptiva de la exploración previa — la correlación entre el éxito propio y el de los vecinos cae de 0.82 a 0.59 al limpiar los artículos compartidos, y en la mediana el 27% del promedio de los vecinos viene de artículos que uno también firmó (29% si se cuentan las mega-iniciativas) —, y la advertencia "a reserva de un test de identificación" sobre $\rho$ debe mantenerse en todo el texto. La versión para la abuela: queríamos comparar dos balanzas con la misma pesa, pero la pesa que elegimos no sirve en esta red; hay que cambiar de pesa, no de pregunta.
-
-### C. Katz--Bonacich: la efectividad de equilibrio
-
-**Qué se calculó.** Para cada convencional, su efectividad "propia" $a_i$ (lo que el SDM predice con sus atributos y los de sus co-firmantes, sin multiplicador de red) y su efectividad de equilibrio $b = (I - \hat\rho W)^{-1} a$, la centralidad de Katz--Bonacich ponderada del modelo de Battaglini et al. (`code/50-sdm-katz-bonacich.R`; con $W$ normalizada por filas, la versión sin ponderar es la misma constante para todos, así que solo la ponderada informa).
-
-**Resultados (y oficial; con $y$ sin mega-iniciativas casi idéntico).** El ranking de equilibrio y el propio son muy parecidos: $r(a, b) = 0.90$. El multiplicador de red ($b - a$) tiene una varianza equivalente al 39% de la de $b$: reordena, pero no reescribe. La correlación de $b$ con el éxito observado es 0.80 (Spearman 0.80), pero eso es casi por construcción — $b$ es el valor ajustado del SDM —, no una validación externa. Los diez primeros por efectividad de equilibrio: Politzer, Pustilnick, Namor, Céspedes, Atria, Delgado, Stingo, Fuchslocher, Domínguez y Abarca (Damaris).
-
-**Lectura.** El cálculo funciona y deja la figura lista para el paper, pero su lectura como *equilibrio de un juego de esfuerzo* hereda todo lo que no sabemos de $\rho$: hasta resolver A (y, después, el instrumento), $b$ es un ranking descriptivo del modelo, no una medida de efectividad estratégica.
-
-### $W$ top-$K$: ¿dónde vive la correlación espacial?
-
-**La pregunta.** El SDM usa a todos los co-firmantes de cada convencional (mediana: 96). ¿El resultado depende de esa cola larga de lazos débiles? Se re-estimó el SDM conservando para cada convencional solo sus $K$ lazos más fuertes (`code/51-sdm-topk.R`).
-
-**Tabla 13c — El SDM con la red recortada a los $K$ lazos más fuertes (ML; $n = 154$).**
-
-| $K$ | $\hat\rho$ ($y$ oficial) | $\hat\rho$ ($y$ sin mega-inic.) | co-firmantes: distancia al pívot, $\hat\gamma$ ($p$), $y$ oficial | ídem, $y$ sin mega-inic. |
-|:-:|:-:|:-:|:-:|:-:|
-| 5 | 0.70 | 0.68 | $-0.04$ (.29) | $-0.04$ (.37) |
-| 10 | 0.71 | 0.71 | $+0.01$ (.87) | $-0.01$ (.88) |
-| 20 | 0.84 | 0.84 | $-0.02$ (.83) | $-0.04$ (.65) |
-| 40 | 0.90 | 0.89 | $-0.19$ (.050) | $-0.25$ (.020) |
-| todos | 0.89 | 0.88 | $-0.27$ (.050) | $-0.31$ (.040) |
-
-**Lectura.** Dos cosas distintas. Primera, $\rho$ es alto aun con solo los cinco lazos más fuertes (0.70) y sube a medida que se suma vecindario: la correlación de éxitos vive en el núcleo de cada vecindario y la cola la refuerza. (Ojo: los lazos más fuertes son también los que más artículos comparten — correlación 0.72 entre peso del lazo y solapamiento —, así que este ejercicio *no* separa la parte mecánica; esa sigue siendo la pregunta de A.) Segunda, y más importante para el relato: el efecto de la *distancia al pívot de los co-firmantes* — el resultado que la presentación destaca como "los atributos de tus co-firmantes sí predicen" — solo aparece cuando el vecindario incluye 40 o más co-firmantes, y siempre en el borde ($p$ entre .02 y .05). Es una propiedad del vecindario amplio, no de los socios cercanos, y es frágil: en el paper debe presentarse con esa cautela.
-
-### Síntesis de la tanda
-
-RQ2a y RQ1 salen blindadas: el componente de influencia de la era de normas resiste el error de medición ($z \approx 3$ en las tres memorias) y la firma de la tabula rasa resiste el decaimiento gw (siete de siete comisiones, tres decaimientos). RQ3b queda donde estaba, con dos precisiones: $\rho \approx 0.88$ es estable a la definición del éxito y a recortar la red hasta 20 vecinos, pero cuánto de él es contabilidad sigue sin respuesta (el estimador elegido no sirvió en una red tan densa), y el efecto de la distancia al pívot de los co-firmantes es frágil.
+\resfin
 
 # Anexo A. RQ2a con el termómetro estándar: la ruta original
 
