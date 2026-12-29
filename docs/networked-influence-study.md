@@ -72,7 +72,7 @@ Todo el material proviene del registro documental de la Convención, procesado e
     - Firmar no escasea para el firmante: mediana 62 iniciativas firmadas por convencional, máximo 227 (Figura 2a).
     - El tope legal de 16 patrocinantes se llenaba con frecuencia: es el valor modal (Figura 2b).
 - Trazabilidad de textos: 1.809 artículos génesis con desenlace conocido frente al borrador del 14-mayo-2022.
-    - 498 artículos llegaron al borrador (tasa de supervivencia 20%); el resto murió en comisión o en el Pleno.
+    - 359 de ellos (20%) llegaron al borrador, idénticos o similares; el resto murió en comisión o en el Pleno. El borrador tiene 498 artículos. Los modelos de supervivencia (sección 5.1) usan los 1.565 con coalición de 2 a 16 firmantes, de los que sobreviven 316 (20.2%).
     - Cada artículo conserva su texto original, sus autores y el historial fechado de indicaciones que recibió.
 - Votaciones: 4.707 votaciones nominales del Pleno (jul-2021 a jun-2022), base del voto revelado y de los puntos ideales.
 
@@ -505,6 +505,8 @@ Cómo leer la secuencia. **M0** establece la asociación básica: dentro de cada
 | Innovación en M2 | $-0.008$ ($p=.25$) | $-0.007$ ($p=.38$) | $-0.005$ ($p=.60$) |
 
 Las tres memorias dicen lo mismo — nadie eligió $m$ mirando los resultados. Dos cautelas para cerrar. Primera, la de siempre: esto es un panel observacional con red elegida por los propios actores — la homofilia latente (elegir co-firmantes por afinidades no observadas que también predicen el movimiento) no es descartable por diseño en ningún estudio de este tipo, y por eso hablamos de un *componente de influencia* que sobrevive los tests disponibles, no de causalidad certificada. Segunda, la magnitud: $+0.02$ por onda es un acomodo — cerrar 2% de la distancia al vecindario entre informes —, no una conversión; la reversión a la media ($\hat\beta \approx -0.7$) sigue siendo, por lejos, la fuerza dominante del movimiento de posiciones.
+
+¿Y si el resultado fuera ruido del termómetro? Las posiciones se estiman de los votos, con error. Para comprobarlo re-simulamos 50 veces las votaciones de la era, re-estimamos las posiciones en cada réplica y volvimos a correr la familia completa. Con ese error sumado al muestral, $\hat\lambda$ sigue a unos tres errores estándar de cero en las tres memorias ($z = 3.08$, $2.97$ y $2.89$ en M2; detalle en el recuadro D de la sección 7.1).
 
 ## 4.2 Conducta: la defección viaja por la red
 

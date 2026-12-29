@@ -27,7 +27,7 @@ Built from the complete documentary record of the Convention, curated in the com
 ## Current headline findings
 
 1. **The network was predictable from pre-Convention endowments**: electoral list, ideology (first-month W-NOMINATE), and — conditional on commission — territory. Credentials did not weave it: lawyers show no homophily under any of three designs.
-2. **Positions did not move** (selection, not influence — a null defended on power, instrument, and measurement-error grounds), but **behavior did travel**: defection clusters along co-sponsorship lines, beyond block mechanics, carried by newcomer peers.
+2. **Positions moved only slightly**: during the constitutional-norms era, delegates shift about 2% of the distance toward their recent co-sponsors per wave — a small influence component that survives a future-exposure test and measurement-error propagation, though latent homophily cannot be ruled out by design. **Behavior is more clearly networked**: defection clusters along co-sponsorship lines, beyond block mechanics, carried by newcomer peers.
 3. **Articles survived through 2/3-pivot geometry** (the heterogeneity premium decays toward the pivot) **and through coalitions with internal co-signing history** — not through human capital.
 
 ## Repository map

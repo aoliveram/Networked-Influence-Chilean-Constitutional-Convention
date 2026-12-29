@@ -240,15 +240,23 @@ Lo que no debe perderse de vista: las debilidades D1--D12 son las de un *paper*;
 
 ---
 
-# Parte IV — Pendientes (el estado real, 2026-10-11)
+# Parte IV — Pendientes (el estado real, 2026-12-29)
+
+**Foco de estos meses (decisión del autor, 2026-12-29): RQ1, RQ2a y RQ2b.** El objetivo es que la investigación de las tres quede sólida *antes* de empezar a escribirlas en la tesis. RQ3a y RQ3b quedan **en pausa**; sus pendientes, para retomarlos después:
+
+- **RQ3b, $\rho$ des-mecanizado (análisis A, no concluyente).** Tres rutas propuestas: (a) barajar el destino de las iniciativas dentro de cada comisión, dejando fijo quién firmó qué, y re-estimar el SDM por ML para medir el "$\rho$ contable"; (b) test por pares, con el éxito calculado solo sobre artículos no compartidos y los pares sin lazo como línea base; (c) repetir el 2SLS con una $W$ rala (top-5 o top-10). Orden sugerido: (a), luego (b).
+- **RQ3b, instrumento alumni (análisis B).** Exige recolectar universidad, cohorte y co-servicio en el Congreso; solo si (a) y (b) dejan un resto no contable.
+- **RQ3b, distancia al pívot de los co-firmantes.** Es frágil (aparece solo con 40 o más vecinos): falta la cautela en §5.2 del reporte y en el paper. No confundir con el pívot de la coalición (RQ3a), que la top-$K$ no toca. El deck de Manchester no se edita: es el registro de lo presentado.
+- **RQ3b, Katz--Bonacich (análisis C).** Calculado; su lectura como equilibrio espera a A y B.
+- **RQ3a.** M4 dinámico con enmendadores (IV-P.3), vínculo votación-artículo y propagación del error de $\theta$ a M4 y al SDM.
 
 Esta parte reemplaza a la antigua bitácora como índice de trabajo: aquí está SOLO lo pendiente o en curso. Todo lo ya ejecutado se movió al Anexo (bitácora de respuestas cerradas), al final del documento.
 
-## IV-P.1 — Bipartito: errores estándar definitivos y términos estructurales **[(a) y (b) RESUELTOS por otra vía, 2026-08-01; (c) y sensibilidad gw pendientes]**
+## IV-P.1 — Bipartito: errores estándar definitivos y términos estructurales **[(a), (b) y sensibilidad gw RESUELTOS; (c) pendiente]**
 
 Estado original (2026-07-21): la Tabla 8 usaba MPLE (puntos correctos, EE anti-conservadores) y quedaban pendientes (a) el run MCMLE nocturno para re-etiquetarla con EE válidos, (b) el test de costo de términos estructurales y (c) `ergm.multi` con intercepto por red.
 
-Actualización 2026-08-01. (a) El MCMLE nocturno se abandonó: no convergía (pasos de 0.002--0.011 por iteración; el log quedó en `old-version/scripts/logs_overnight_bipartite.log`, junto a su script). La Tabla 8 es ahora el **ERGM bipartito híbrido E6** (`code/43-bipartite-hybrid-boot.R`; reporte §3.5), estimado por MPLE como logística sobre estadísticas de cambio — implementación certificada contra `ergm` a $10^{-11}$ — con EE por **bootstrap de iniciativas** ($B = 500$): la inferencia ya no es anti-conservadora, porque se remuestrea el acto que genera las observaciones. (b) Los dos términos estructurales básicos (`gwb1degree`, `gwdsp`) están dentro del E6; `gwdsp` sale negativo y significativo en las siete comisiones. Pendientes: (c) `ergm.multi` con intercepto por red, y la **sensibilidad a los decaimientos gw** (0.25/0.75; Limitación 4 del reporte).
+Actualización 2026-08-01. (a) El MCMLE nocturno se abandonó: no convergía (pasos de 0.002--0.011 por iteración; el log quedó en `old-version/scripts/logs_overnight_bipartite.log`, junto a su script). La Tabla 8 es ahora el **ERGM bipartito híbrido E6** (`code/43-bipartite-hybrid-boot.R`; reporte §3.5), estimado por MPLE como logística sobre estadísticas de cambio — implementación certificada contra `ergm` a $10^{-11}$ — con EE por **bootstrap de iniciativas** ($B = 500$): la inferencia ya no es anti-conservadora, porque se remuestrea el acto que genera las observaciones. (b) Los dos términos estructurales básicos (`gwb1degree`, `gwdsp`) están dentro del E6; `gwdsp` sale negativo y significativo en las siete comisiones. La sensibilidad a los decaimientos gw (0.25/0.75) está hecha (2026-10-11; recuadro E del reporte). Pendiente: (c) `ergm.multi` con intercepto por red.
 
 ## IV-P.2 — RHEM por bloque del elector **[PENDIENTE, anotado 2026-07-21]**
 
@@ -264,7 +272,7 @@ Del análisis del workshop `3-network-from-surveys.qmd` (2026-07-20) salieron se
 
 ## IV-P.5 — Propagación del error de medición a los demás modelos **[M2 LISTO; RESTO PENDIENTE]**
 
-El bootstrap paramétrico del dynIRT (code/29-dynirt-param-bootstrap.R) y su propagación a M2 (code/32-m2-measurement-propagation.R) están ejecutados: EE total (Rubin) 0.0039, MDE honesto 0.011, el nulo sobrevive. La propagación también se hizo para el horse race de la era de normas (`code/39-norms-influence-robustness.R`: $z = 2.53$ con EE total). Pendiente: (i) propagar a la **familia final de memoria decaída de §4.1** (`code/46`), que es hoy el resultado principal de RQ2a; (ii) a los modelos de formación (clogit/RHEM/E6 usan theta del primer mes — requiere bootstrap del W-NOMINATE, distinto); (iii) a M4/SDM (theta medio).
+El bootstrap paramétrico del dynIRT (code/29-dynirt-param-bootstrap.R) y su propagación a M2 (code/32-m2-measurement-propagation.R) están ejecutados: EE total (Rubin) 0.0039, MDE honesto 0.011, el nulo sobrevive. La propagación también se hizo para el horse race de la era de normas (`code/39-norms-influence-robustness.R`: $z = 2.53$ con EE total). Y a la familia final de memoria decaída de §4.1 (`code/48`, 2026-10-11: $z$ total 2.89 a 3.08). Pendiente: (ii) a los modelos de formación (clogit/RHEM/E6 usan theta del primer mes — requiere bootstrap del W-NOMINATE, distinto); (iii) a M4/SDM (theta medio).
 
 ## IV-P.6 — Backlog menor acumulado
 
